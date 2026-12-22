@@ -1,0 +1,11 @@
+{
+  "name": "dunrevik",
+  "displayName": "Dunrevik",
+  "description": "Highlights off-palette and semi-transparent pixels while you draw. Click one in the preview window to jump to it in the editor.",
+  "version": "0.1.0",
+  "contributes": {
+    "scripts": [
+      { "path": "./main.lua" }
+    ]
+  }
+}

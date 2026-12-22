@@ -1,0 +1,11 @@
+{
+  "name": "pvif-preftest",
+  "displayName": "PixelVif PrefTest",
+  "description": "plugin.preferences test: corrupted __pref.lua, abnormal exit, serialization and size",
+  "version": "0.3.0",
+  "contributes": {
+    "scripts": [
+      { "path": "./main.lua" }
+    ]
+  }
+}
