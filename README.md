@@ -2,9 +2,11 @@
 
 Dunrevik is an Aseprite extension that highlights off-palette and semi-transparent pixels while you draw. Click one in the preview window to jump to it in the editor.
 
+![The Dunrevik preview window in Aseprite, with off-palette pixels marked in yellow](docs/images/preview.png)
+
 ## Install
 
-1. Download `dunrevik-0.1.0.aseprite-extension`.
+1. Download `dunrevik-0.1.0.aseprite-extension` from [Releases](https://github.com/dunrevik/dunrevik-extension/releases).
 2. In Aseprite, open Preferences > Extensions, choose Add Extension and pick the file.
 
 Tested with Aseprite 1.3.18.7 on macOS. Not tested on Windows or Linux yet.
