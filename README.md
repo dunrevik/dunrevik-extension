@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/icon-dark.png">
+  <img alt="Dunrevik icon: a pixel art gem" src="docs/images/icon-light.png" width="96">
+</picture>
+
 # Dunrevik
 
 Dunrevik is an Aseprite extension that highlights off-palette and semi-transparent pixels while you draw. Click one in the preview window to jump to it in the editor.
