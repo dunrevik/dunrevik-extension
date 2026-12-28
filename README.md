@@ -41,7 +41,9 @@ Dunrevik은 그림을 수정하지 않습니다.
 
 ## 의견 보내기
 
-써 보셨다면 어떤 픽셀이 표시됐는지, 실제로 고칠 것이 있었는지 알려 주세요. 메일을 받으셨다면 그 메일에 답장하시면 되고, [Issues](https://github.com/dunrevik/dunrevik-extension/issues)에 남기셔도 됩니다.
+써 보셨다면 어떤 픽셀이 표시됐는지, 실제로 고칠 것이 있었는지 알려 주세요. 불편한 점이나 궁금한 점도 좋습니다.
+
+- GitHub: [새 의견 쓰기](https://github.com/dunrevik/dunrevik-extension/issues/new)
 
 ---
 
@@ -78,6 +80,12 @@ From the repository root, with `aseprite` on your path:
     aseprite -b --script plugin-tests/run.lua
 
 A passing run ends with `RESULT failures=0`.
+
+### Feedback
+
+If you try it, tell us which pixels were highlighted and whether any needed fixing. Questions are welcome too.
+
+- GitHub: [Open an issue](https://github.com/dunrevik/dunrevik-extension/issues/new)
 
 ### Status
 
