@@ -72,6 +72,8 @@ function M.open(on_pick, on_close)
   dlg = Dialog{ title = "Dunrevik", onclose = on_close }
   dlg:label{ id = "palette", text = "" }
   dlg:newrow()
+  dlg:label{ id = "server", text = "" }
+  dlg:newrow()
   dlg:label{ id = "sprite", text = "" }
   dlg:newrow()
   dlg:label{ id = "note", text = "" }
@@ -81,7 +83,7 @@ function M.open(on_pick, on_close)
 
   local self = {}
 
-  -- lines is { palette, sprite, note, cel }. scene is nil when there is nothing to
+  -- lines is { palette, server, sprite, note, cel }. scene is nil when there is nothing to
   -- draw, else { sprite_w, sprite_h, image, position, located }.
   function self.update(lines, scene)
     shown = nil
@@ -99,6 +101,7 @@ function M.open(on_pick, on_close)
       end
     end
     dlg:modify{ id = "palette", text = lines.palette }
+    dlg:modify{ id = "server", text = lines.server, visible = lines.server ~= "" }
     dlg:modify{ id = "sprite", text = lines.sprite }
     dlg:modify{ id = "note", text = lines.note, visible = lines.note ~= "" }
     dlg:modify{ id = "cel", text = lines.cel }

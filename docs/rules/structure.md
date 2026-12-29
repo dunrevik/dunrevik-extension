@@ -10,7 +10,7 @@
 - `samples/`: 서버와 Lua 하네스가 함께 읽는 공유 샘플
 - `plugin/`: Aseprite 확장. 배포 압축의 루트이며 이 폴더 밖 파일은 배포물에 들어가지 않음
 - `plugin-tests/`: 배치 모드 하네스. plugin/ 밖에 둠
-- `server/`, `web/`: 구현 전이라 이 저장소에 없음. 아래 서버와 웹 절은 설계이며, 만들 때 각자 package.json을 가짐. 패키지명 `dunrevik-server`, `dunrevik-web`
+- `server/`, `web/`: 이 저장소에 없음. 아래 서버와 웹 절은 설계 기록. 패키지명 `dunrevik-server`, `dunrevik-web`
 
 ## 플러그인
 

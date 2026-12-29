@@ -31,8 +31,8 @@ function M.from_palette(palette)
   }
 end
 
--- Returns body and source ("server" or "local"). Without a spec it returns
--- nil, "none". A stored spec that fails the guard gives nil, reason code.
+-- Returns body, source ("server" or "local") and, for a server spec, its
+-- version. Without a spec it returns nil, "none". A stored spec that fails the guard gives nil, reason code.
 function M.active(prefs)
   if type(prefs) ~= "table" then return nil, "none" end
   for _, source in ipairs({ "server", "local" }) do
@@ -41,7 +41,7 @@ function M.active(prefs)
       if type(stored) ~= "table" then return nil, "invalid" end
       local body, code = spec_guard.check(stored.body)
       if not body then return nil, code end
-      return body, source
+      return body, source, stored.version
     end
   end
   return nil, "none"

@@ -21,10 +21,23 @@ return function(test, helpers)
     end
     eq(status.palette_line(body(1), "local"), "Palette: local, 1 color")
     eq(status.palette_line(body(16), "server"), "Palette: server, 16 colors")
+    eq(status.palette_line(body(16), "server", 3), "Palette: server v3, 16 colors")
     eq(status.palette_line({ rules = { alpha = {} } }, "server"), "Palette: server, no color rule")
     eq(status.palette_line(nil, "none"), "No palette set yet")
     eq(status.palette_line(nil, "unsupported_schema"), "This palette needs a newer version of Dunrevik")
     eq(status.palette_line(nil, "invalid"), "The saved palette can't be read. Set it again")
+  end)
+
+  test("status: server line", function()
+    eq(status.server_line(nil, nil, false), "")
+    eq(status.server_line(nil, nil, true), "Server: not connected")
+    eq(status.server_line("connecting", nil, false), "Server: connecting...")
+    eq(status.server_line("connected", nil, true), "Server: connected")
+    eq(status.server_line("offline", nil, true), "Server: can't connect, still trying")
+    eq(status.server_line("refused", nil, true), "Server: this connect code doesn't work")
+    eq(status.server_line("connected", "unsupported_schema", true),
+      "The new team palette needs a newer version of Dunrevik")
+    eq(status.server_line("connected", "invalid", true), "The new team palette can't be read")
   end)
 
   test("status: unchecked sprites are never shown as zero", function()

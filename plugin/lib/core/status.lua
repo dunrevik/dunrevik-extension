@@ -13,17 +13,41 @@ local NO_BODY = {
 }
 
 -- First line: which palette is in use. source is the second return value of
--- local_spec.active, that is the reason when body is nil.
-function M.palette_line(body, source)
+-- local_spec.active, that is the reason when body is nil. version is only
+-- given for a server spec.
+function M.palette_line(body, source, version)
   if not body then
     return NO_BODY[source] or "The saved palette can't be read. Set it again"
   end
   local palette = body.rules.palette
   local size = palette and plural(#palette.colors, "color") or "no color rule"
-  return string.format("Palette: %s, %s", source, size)
+  local origin = version and source .. " v" .. tostring(version) or source
+  return string.format("Palette: %s, %s", origin, size)
 end
 
--- Second line: result of the whole sprite. result is a count layer or nil.
+local SERVER_STATE = {
+  connecting = "Server: connecting...",
+  connected = "Server: connected",
+  offline = "Server: can't connect, still trying",
+  refused = "Server: this connect code doesn't work",
+}
+
+local SPEC_PROBLEM = {
+  unsupported_schema = "The new team palette needs a newer version of Dunrevik",
+}
+
+-- Line about the connection. state is nil while disconnected, problem is the
+-- reason code of the last team palette that could not be used. Someone who
+-- works without a team never sees this line.
+function M.server_line(state, problem, has_team_palette)
+  if problem then
+    return SPEC_PROBLEM[problem] or "The new team palette can't be read"
+  end
+  if state then return SERVER_STATE[state] end
+  return has_team_palette and "Server: not connected" or ""
+end
+
+-- Next line: result of the whole sprite. result is a count layer or nil.
 function M.sprite_line(result)
   if not result then return "" end
   if result.state == "unsupported" then

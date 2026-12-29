@@ -8,7 +8,7 @@
 
 ## 설치
 
-- [x] `plugin/` 안에서 `zip -qr ../dunrevik-0.1.0.aseprite-extension . -x "*.DS_Store" "*.gitkeep"`로 만든 압축이 Preferences > Extensions > Add Extension으로 설치됨
+- [x] `plugin/` 안에서 `zip -qr ../dunrevik-<버전>.aseprite-extension . -x "*.DS_Store" "*.gitkeep"`로 만든 압축이 Preferences > Extensions > Add Extension으로 설치됨
 - [x] 재시작 없이 Sprite > Dunrevik 메뉴에 Preview와 Use Current Palette가 나타남
 - [x] 제거하면 메뉴가 사라지고 오류 창이 뜨지 않음
 
@@ -45,3 +45,17 @@
 
 - [x] 미리보기를 닫고 다시 열 수 있고, 닫은 동안 그려도 오류가 없음
 - [x] 스프라이트를 모두 닫으면 No sprite open으로 바뀜
+
+## 서버 연결
+
+| Aseprite Version | OS | Date |
+| --- | --- | --- |
+|  |  |  |
+
+- [ ] 서버를 켜고 Sprite > Dunrevik > Connect to Server를 실행하면 주소와 연결 코드 창이 뜨고, 코드를 넣고 Connect를 누르면 연결 허용 창이 뜸
+- [ ] 허용하면 미리보기 둘째 줄이 Server: connected로 바뀌고 발행된 팔레트가 적용됨
+- [ ] 틀린 연결 코드를 넣으면 this connect code doesn't work로 바뀌고 다시 시도하지 않음
+- [ ] 웹에서 색 하나를 빼고 발행하면 아무것도 누르지 않아도 그 색의 픽셀이 강조됨
+- [ ] 허용 창에서 Stop Script를 누르면 주소 창이 안내와 함께 다시 뜸
+- [ ] 서버를 끄면 can't connect로 바뀌고 팔레트는 그대로 쓰임. 다시 켜면 connected로 돌아옴
+- [ ] Disconnect from Server 뒤에도 팔레트가 남고, Stop Using Team Palette를 누르면 Use Current Palette를 다시 쓸 수 있음
